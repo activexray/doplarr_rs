@@ -172,8 +172,11 @@ pub async fn send_thinking(
             interaction_token,
             &InteractionResponse {
                 kind: InteractionResponseType::DeferredChannelMessageWithSource,
+                // Discord only accepts EPHEMERAL on a deferred response; IS_COMPONENTS_V2
+                // must be set by the later edit of the original response, which
+                // update_interaction_component does.
                 data: Some(InteractionResponseData {
-                    flags: Some(MessageFlags::IS_COMPONENTS_V2 | MessageFlags::EPHEMERAL),
+                    flags: Some(MessageFlags::EPHEMERAL),
                     ..Default::default()
                 }),
             },
